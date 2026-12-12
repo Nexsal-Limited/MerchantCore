@@ -283,7 +283,7 @@ export default function OrganisationAuth() {
                 autoComplete="one-time-code"
                 pattern="[0-9]{6}"
                 maxLength={6}
-                onChange={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\\D/g, '').slice(0, 6) }}
+                onChange={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, '').slice(0, 6) }}
               />
             </div>
             <button type="submit" style={{ ...buttonStyle, height: '48px', borderRadius: '12px', opacity: isLoading ? 0.5 : 1 }} disabled={isLoading || isResending}>
