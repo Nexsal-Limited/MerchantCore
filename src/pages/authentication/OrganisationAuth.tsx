@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Authcontext } from "@/context/auth_context";
 import AlertDialog from "../../components/layout/alert_dialog";
@@ -70,6 +70,8 @@ export default function OrganisationAuth() {
   const [alertInfo, setAlert] = useState({ message: '', type: '' })
   const [isAlert, setIsAlert] = useState('none')
   const [isLoading, setIsLoading] = useState(false)
+  const [isResending, setIsResending] = useState(false)
+  const [resendCooldown, setResendCooldown] = useState(0)
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const redirectTo = searchParams.get('redirect')
@@ -83,6 +85,12 @@ export default function OrganisationAuth() {
   const superEmailRef = useRef<HTMLInputElement>(null)
   const confirmRef = useRef<HTMLInputElement>(null)
   const otpRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return
+    const timer = window.setTimeout(() => setResendCooldown((value) => Math.max(0, value - 1)), 1000)
+    return () => window.clearTimeout(timer)
+  }, [resendCooldown])
 
   const showAlert = (message: string, type: string) => {
     setIsAlert('flex')
@@ -168,12 +176,16 @@ export default function OrganisationAuth() {
   }
 
   const handleResend = async () => {
-    if (!pending) return
+    if (!pending || resendCooldown > 0 || isResending) return
     try {
+      setIsResending(true)
       await api.org.resendVerification(pending.email)
+      setResendCooldown(60)
       showAlert('Verification code resent. Check your inbox.', 'success')
     } catch (err) {
       showAlert((err as Error).message || 'Failed to resend the code', 'invalid')
+    } finally {
+      setIsResending(false)
     }
   }
 
@@ -242,27 +254,68 @@ export default function OrganisationAuth() {
           </form>
         ) : mode === 'verify' ? (
           <form onSubmit={handleVerify}>
-            <div style={fieldStyle}>
-              <label style={{ display: 'block', fontSize: '14px', fontWeight: 500, color: 'var(--text-label)', marginBottom: '8px' }}>Verification code</label>
-              <input ref={otpRef} style={{ ...inputStyle, textAlign: 'center', letterSpacing: '8px', fontSize: '18px' }} placeholder="000000" required inputMode="numeric" maxLength={6} />
+            <div style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '12px',
+              padding: '14px',
+              marginBottom: '22px',
+              borderRadius: '12px',
+              border: '1px solid var(--border-default)',
+              background: 'var(--bg-tertiary)',
+            }}>
+              <div style={{
+                width: '38px',
+                height: '38px',
+                flexShrink: 0,
+                display: 'grid',
+                placeItems: 'center',
+                borderRadius: '11px',
+                color: 'var(--bg-nav-active)',
+                background: 'var(--bg-surface)',
+              }}>
+                <span aria-hidden="true" style={{ fontSize: '19px' }}>✉</span>
+              </div>
+              <div>
+                <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: '13px', fontWeight: 650 }}>Check your inbox</p>
+                <p style={{ margin: '4px 0 0', color: 'var(--text-muted)', fontSize: '12px', lineHeight: 1.5 }}>
+                  Enter the six-digit code sent to <strong style={{ color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>{pending?.email ?? 'your email'}</strong>. It expires in 15 minutes.
+                </p>
+              </div>
             </div>
-            <button type="submit" style={{ ...buttonStyle, opacity: isLoading ? 0.5 : 1 }} disabled={isLoading}>
-              {isLoading ? 'Verifying...' : 'Verify & continue'}
+            <div style={fieldStyle}>
+              <label htmlFor="org-verification-code" style={{ display: 'block', fontSize: '12px', fontWeight: 650, color: 'var(--text-label)', marginBottom: '8px' }}>Six-digit verification code</label>
+              <input
+                id="org-verification-code"
+                ref={otpRef}
+                style={{ ...inputStyle, height: '54px', textAlign: 'center', letterSpacing: '0.55em', fontSize: '22px', fontWeight: 700 }}
+                placeholder="••••••"
+                required
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                onChange={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, '').slice(0, 6) }}
+              />
+            </div>
+            <button type="submit" style={{ ...buttonStyle, height: '48px', borderRadius: '12px', opacity: isLoading ? 0.5 : 1 }} disabled={isLoading || isResending}>
+              {isLoading ? 'Verifying your organisation…' : 'Verify & continue'}
             </button>
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginTop: '16px' }}>
-              <button
-                type="button"
-                onClick={handleResend}
-                style={{ fontSize: '12px', color: 'var(--text-muted)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-              >
-                Resend code
-              </button>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--border-default)' }}>
               <button
                 type="button"
                 onClick={() => setMode('register')}
-                style={{ fontSize: '12px', color: 'var(--text-muted)', background: 'none', border: 'none', cursor: 'pointer' }}
+                style={{ fontSize: '12px', color: 'var(--text-muted)', background: 'none', border: 'none', cursor: 'pointer', padding: '8px 0' }}
               >
-                Back
+                Back to registration
+              </button>
+              <button
+                type="button"
+                onClick={handleResend}
+                disabled={resendCooldown > 0 || isResending || isLoading}
+                style={{ fontSize: '12px', fontWeight: 650, color: 'var(--text-primary)', background: 'none', border: 'none', cursor: resendCooldown > 0 || isResending ? 'not-allowed' : 'pointer', opacity: resendCooldown > 0 || isResending ? .55 : 1, padding: '8px 0' }}
+              >
+                {isResending ? 'Sending…' : resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend code'}
               </button>
             </div>
           </form>
