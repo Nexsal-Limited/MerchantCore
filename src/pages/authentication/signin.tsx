@@ -5,10 +5,10 @@ import { register } from "@/account/authentication/auth";
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  height: '44px',
+  height: '48px',
   padding: '0 14px',
   border: '1px solid var(--border-input)',
-  borderRadius: '10px',
+  borderRadius: '12px',
   fontSize: '16px',
   outline: 'none',
   background: 'var(--bg-surface)',
@@ -17,17 +17,17 @@ const inputStyle: React.CSSProperties = {
 }
 
 const fieldStyle: React.CSSProperties = {
-  marginBottom: '20px',
+  marginBottom: '18px',
 }
 
 const buttonStyle: React.CSSProperties = {
   width: '100%',
-  height: '44px',
+  height: '48px',
   background: 'var(--bg-nav-active)',
   color: 'var(--text-on-dark)',
   fontSize: '14px',
-  fontWeight: 500,
-  borderRadius: '10px',
+  fontWeight: 650,
+  borderRadius: '12px',
   border: 'none',
   cursor: 'pointer',
 }
@@ -81,13 +81,13 @@ export default function SigninPage() {
 
     return (
 
-        <div style={{ width: '100%', maxWidth: '440px', background: 'var(--bg-surface)', borderRadius: '12px', border: '1px solid var(--border-default)', padding: '32px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)' }}>
+        <div style={{ width: '100%', maxWidth: '440px', background: 'var(--bg-surface)', borderRadius: '18px', border: '1px solid var(--border-default)', padding: 'clamp(22px, 5vw, 32px)', boxShadow: '0 18px 50px rgba(15, 35, 75, .08)' }}>
 
             <AlertDialog alert={{ message: alertInfo.message, type: alertInfo.type }} display={isAlert} setdisplay={setIsAlert} />
 
             <div style={{ textAlign: 'center', marginBottom: '28px' }}>
               <h2 style={{ fontSize: '22px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>Sign Up</h2>
-              <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginTop: '6px', marginBottom: 0 }}>Please fill in the form below to continue</p>
+              <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginTop: '6px', marginBottom: 0 }}>Create your Merchant Core account</p>
             </div>
 
             <form ref={form} onSubmit={(e) => handleAuthentication(e)}>
@@ -112,7 +112,7 @@ export default function SigninPage() {
                   <input ref={password} id="user-password" style={inputStyle} placeholder="Password" type="password" required />
                 </div>
 
-                <button type="submit" style={{ ...buttonStyle, opacity: isLoading ? 0.5 : 1 }} disabled={isLoading}>{isLoading ? 'Registering...' : 'Submit'}</button>
+                <button type="submit" style={{ ...buttonStyle, opacity: isLoading ? 0.5 : 1 }} disabled={isLoading}>{isLoading ? 'Creating account…' : 'Create account'}</button>
 
             </form>
         </div>
