@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <g transform="translate(10 10) scale(1.8333)">
-    <path d="M7.5 4.27 9 5.15 12 3.09l9 5.15" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M21 8h-18" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m17.5 19.12-1.5.79-1.5 3.09" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M12 3 3 7.5 12 12l9-4.5-9-4.5Z" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M12 12v4.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M3 18.5 12 23l9-4.5" fill="none" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#d99a18"/>
+      <stop offset="1" stop-color="#ffd66b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0b1b3a"/>
+  <path d="M12 48V19a3 3 0 0 1 5.3-1.9L32 36.4l14.7-19.3A3 3 0 0 1 52 19v29h-9V31L32 45 21 31v17z" fill="#f8fbff"/>
+  <path d="M15 46 29.5 31.5l7.1 7.1L51 24.2" fill="none" stroke="url(#gold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42.5 24H51v8.5" fill="none" stroke="url(#gold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="49" r="2.2" fill="#eab54b"/>
 </svg>
