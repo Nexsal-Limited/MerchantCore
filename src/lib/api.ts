@@ -395,96 +395,6 @@ async function getAttendanceSummary(): Promise<OrgAttendanceSummary[]> {
 }
 
 export const api = {
-<<<<<<< HEAD
-  login: (email: string, password: string) =>
-    request<{ access_token: string; token_type: string }>("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, password }),
-    }),
-  register: (data: {
-    email: string;
-    username: string;
-    full_name: string;
-    password: string;
-  }) =>
-    request<{ message: string }>("/auth/register", {
-      method: "POST",
-      body: JSON.stringify(data),
-    }),
-  verifyEmail: (email: string, otp: string) =>
-    request<{ message: string }>("/auth/verify-email", {
-      method: "POST",
-      body: JSON.stringify({ email, otp }),
-    }),
-
-  getProfile: () =>
-    request<{
-      id: string;
-      email: string;
-      username: string;
-      full_name: string;
-      is_active: boolean;
-      is_verified: boolean;
-    }>("/users/me"),
-
-  getProducts: () => request<any[]>("/products"),
-  getProduct: (id: string) => request<any>(`/products/${id}`),
-  createProduct: (data: any) =>
-    request<any>("/products", { method: "POST", body: JSON.stringify(data) }),
-  updateProduct: (id: string, data: any) =>
-    request<any>(`/products/${id}`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-    }),
-  deleteProduct: (id: string) =>
-    request<void>(`/products/${id}`, { method: "DELETE" }),
-
-  getCustomers: () => request<any[]>("/customers"),
-  getCustomer: (id: string) => request<any>(`/customers/${id}`),
-  createCustomer: (data: any) =>
-    request<any>("/customers", { method: "POST", body: JSON.stringify(data) }),
-  updateCustomer: (id: string, data: any) =>
-    request<any>(`/customers/${id}`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-    }),
-  deleteCustomer: (id: string) =>
-    request<void>(`/customers/${id}`, { method: "DELETE" }),
-
-  getTransactions: () => request<any[]>("/transactions"),
-
-  getDashboardStats: () => request<any>("/dashboard/stats"),
-  getRevenueTrend: () =>
-    request<{ months: { month: string; revenue: number }[] }>(
-      "/dashboard/revenue-trend",
-    ),
-
-  getCreditEntries: () => request<any[]>("/credit-entries"),
-  createCreditEntry: (data: any) =>
-    request<any>("/credit-entries", {
-      method: "POST",
-      body: JSON.stringify(data),
-    }),
-  updateCreditEntry: (id: string, data: any) =>
-    request<any>(`/credit-entries/${id}`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-    }),
-
-  checkout: async (data: {
-    items: any[];
-    total: number;
-    payment_method: string;
-  }) => {
-    const res = await request<any>("/pos/checkout", {
-      method: "POST",
-      body: JSON.stringify(data),
-    });
-    localStorage.removeItem("dashboard_cache");
-    return res;
-  },
-
-=======
   assistant: {
     plan: (data: { message: string; history: Array<{ role: 'user' | 'assistant'; text: string }>; context: Record<string, unknown> }) =>
       request<{ plan: Record<string, unknown>; provider: string; model: string; permissions?: Record<string, unknown> }>(
@@ -586,7 +496,7 @@ export const api = {
     return res;
   },
 
->>>>>>> origin/recent
+
   getNotifications: () => request<any[]>("/notifications"),
   getUnreadNotificationCount: () =>
     request<{ count: number }>("/notifications/unread-count"),
@@ -596,11 +506,9 @@ export const api = {
     request<any>("/notifications/read-all", { method: "PATCH" }),
   deleteNotification: (id: string) =>
     request<any>(`/notifications/${id}`, { method: "DELETE" }),
-<<<<<<< HEAD
-=======
   deleteAllNotifications: () =>
     request<any>("/notifications", { method: "DELETE" }),
->>>>>>> origin/recent
+
   clearTransactions: () => request<any>("/transactions", { method: "DELETE" }),
 
   // Organisation (business workspace) — backed by the real org API. Every call
@@ -1642,9 +1550,6 @@ export const api = {
       stars: number,
       rater: string,
     ) =>
-<<<<<<< HEAD
-      anonRequest<Record<string, unknown>>(`/market/services/${serviceId}/rate`, {
-=======
       request<Record<string, unknown>>(`/market/services/${serviceId}/rate`, {
         method: "PUT",
         body: JSON.stringify({ stars, rater }),
@@ -1664,7 +1569,7 @@ export const api = {
       rater: string,
     ) =>
       request<Record<string, unknown>>(`/market/shops/${shopId}/rate`, {
->>>>>>> origin/recent
+
         method: "PUT",
         body: JSON.stringify({ stars, rater }),
       }),

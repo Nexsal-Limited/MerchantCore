@@ -622,21 +622,7 @@ export function ProductInfoPanel({
                 gap: ".35rem",
               }}
             >
-<<<<<<< HEAD
-              {ratings.userRating
-                ? `Your rating: ${ratings.userRating} / 5`
-                : "Tap a star to rate this product"}
-            </span>
 
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: ".35rem",
-              }}
-            >
-=======
->>>>>>> origin/recent
               {ratings.levels.map((level) => (
                 <div
                   key={level.star}

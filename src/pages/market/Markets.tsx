@@ -1,10 +1,5 @@
 import { useStore } from "elk-components";
 import { marketStore } from "./demoMarketStore";
-<<<<<<< HEAD
-import { Bilboards } from "./components/Bilboards";
-import { ServicesSection } from "./components/ServicesSection";
-import { ProductsSection } from "./components/ProductsSection";
-=======
 import { marketServicesStore } from "./servicesStore";
 import { Bilboards } from "./components/Bilboards";
 import { ServicesSection } from "./components/ServicesSection";
@@ -12,7 +7,7 @@ import { ProductsSection } from "./components/ProductsSection";
 import { TopShopsSection } from "./components/TopShopsSection";
 import { MarketHero } from "./components/MarketHero";
 import { MarketCategoryRail, type MarketJumpTarget } from "./components/MarketCategoryRail";
->>>>>>> origin/recent
+
 import { MarketLoading } from "./components/MarketLoading";
 import { useMarketData } from "./useMarketData";
 import { useState, useRef, useEffect } from "react";
@@ -20,26 +15,19 @@ import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useNavigate } from "react-router-dom";
 import Alert from "@/components/alert/alert";
 import { marketBasePath } from "./market";
-<<<<<<< HEAD
-import { Search, Ban, RefreshCw } from "lucide-react";
-import { syncUserMarketData } from "./marketApi";
-import { marketUiStore } from "./marketUiStore";
-=======
 import { Search, Ban, RefreshCw, Store, SlidersHorizontal, Bot } from "lucide-react";
 import { syncUserMarketData } from "./marketApi";
 import { marketUiStore } from "./marketUiStore";
 import { toggleAssistant } from "./assistant/assistantStore";
 
 const CONTENT_MAX_WIDTH = 1200;
->>>>>>> origin/recent
+
 
 export function Markets() {
   const { loading } = useMarketData();
   const state = useStore(marketStore);
-<<<<<<< HEAD
-=======
   const servicesState = useStore(marketServicesStore);
->>>>>>> origin/recent
+
   const marketHeaderHidden = useStore(marketUiStore).headerHidden;
   const bp = useBreakpoint();
   const navigate = useNavigate();
@@ -168,8 +156,6 @@ export function Markets() {
   const servicesCount = servicesState.items.length;
 
   const goToProducts = () => navigate(`${marketBasePath()}/products`);
-<<<<<<< HEAD
-=======
   const goToServices = () => navigate(`${marketBasePath()}/services`);
   const goToCategory = (category: string) =>
     navigate(`${marketBasePath()}/products?category=${encodeURIComponent(category)}`);
@@ -187,7 +173,7 @@ export function Markets() {
           : shopsRef.current;
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
->>>>>>> origin/recent
+
 
   return (
     <>
@@ -202,13 +188,9 @@ export function Markets() {
           flexDirection: "column",
           alignItems: "center",
           minWidth: 0,
-<<<<<<< HEAD
-          padding: bp.lg ? "1rem 1rem 30%" : "0 0 30%",
-          gap: "1rem",
-=======
           padding: bp.lg ? "1rem 1.5rem 5rem" : "0 0 30%",
           gap: 0,
->>>>>>> origin/recent
+
           overflowY: "auto",
           overflowX: "hidden",
           WebkitOverflowScrolling: "touch",
@@ -260,11 +242,8 @@ export function Markets() {
               flexDirection: "column",
             }}
           >
-<<<<<<< HEAD
-            {/* Header row: title + refresh */}
-=======
             {/* Header row: brand + refresh */}
->>>>>>> origin/recent
+
             <div
               style={{
                 display: "flex",
@@ -274,18 +253,6 @@ export function Markets() {
                 padding: "0.25rem 0 0.6rem",
               }}
             >
-<<<<<<< HEAD
-              <span
-                style={{
-                  fontSize: "18px",
-                  fontWeight: 700,
-                  letterSpacing: "-0.01em",
-                  color: "var(--text-primary)",
-                }}
-              >
-                Market
-              </span>
-=======
               <div style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
                 <span
                   style={{
@@ -325,7 +292,7 @@ export function Markets() {
                   </span>
                 </span>
               </div>
->>>>>>> origin/recent
+
               <button
                 onClick={refreshMarket}
                 aria-label="Refresh market"
@@ -367,47 +334,6 @@ export function Markets() {
             {/* Search entry: opens the full products browse page */}
             <button
               onClick={goToProducts}
-<<<<<<< HEAD
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                width: "100%",
-                padding: "0.5rem 0.75rem",
-                borderRadius: "1rem",
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border-default)",
-                color: "var(--text-placeholder)",
-                fontSize: "14px",
-                cursor: "pointer",
-                marginBottom: "0.5rem",
-              }}
-            >
-              <Search style={{ width: "16px", height: "16px", flexShrink: 0 }} />
-              Search the market…
-            </button>
-          </div>
-        )}
-
-        {/* =====================================================================
-            DESKTOP: sticky search + refresh
-            ===================================================================== */}
-        {bp.lg && !marketHeaderHidden && (
-          <div
-            style={{
-              position: "sticky",
-              top: 0,
-              zIndex: 10,
-              background: "var(--bg-page)",
-              display: "flex",
-              alignItems: "center",
-              gap: ".75rem",
-              width: "100%",
-              padding: "1rem 0 0",
-              boxShadow: "0 1px 0 var(--border-default)",
-            }}
-          >
-=======
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -507,7 +433,7 @@ export function Markets() {
               </span>
             </div>
 
->>>>>>> origin/recent
+
             <button
               onClick={goToProducts}
               style={{
@@ -518,24 +444,16 @@ export function Markets() {
                 gap: ".5rem",
                 border: "1px solid var(--border-default)",
                 background: "var(--bg-surface)",
-<<<<<<< HEAD
-                padding: ".5rem .75rem",
-                borderRadius: "1rem",
-                fontSize: "16px",
-=======
                 padding: ".6rem .9rem",
                 borderRadius: "3rem",
                 fontSize: ".9rem",
->>>>>>> origin/recent
+
                 color: "var(--text-placeholder)",
                 cursor: "pointer",
                 textAlign: "left",
               }}
             >
               <Search style={{ width: "16px", height: "16px", flexShrink: 0 }} />
-<<<<<<< HEAD
-              Search Products…
-=======
               Search products, services and shops…
             </button>
 
@@ -560,7 +478,7 @@ export function Markets() {
             >
               <Bot style={{ width: "17px", height: "17px" }} />
               <span style={{ position: "absolute", top: 5, right: 5, width: 6, height: 6, borderRadius: "50%", background: "var(--text-success)" }} />
->>>>>>> origin/recent
+
             </button>
             <button
               onClick={refreshMarket}
@@ -570,17 +488,11 @@ export function Markets() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-<<<<<<< HEAD
-                width: "38px",
-                height: "38px",
-                flexShrink: 0,
-                borderRadius: "1rem",
-=======
                 width: "2.4rem",
                 height: "2.4rem",
                 flexShrink: 0,
                 borderRadius: "50%",
->>>>>>> origin/recent
+
                 border: "1px solid var(--border-default)",
                 background: "var(--bg-surface)",
                 color: "var(--text-primary)",
@@ -623,13 +535,6 @@ export function Markets() {
             onBrowseServices={goToServices}
           />
 
-<<<<<<< HEAD
-        <ServicesSection />
-
-        <ProductsSection />
-
-        {loading && <MarketLoading info="Loading market data..." />}
-=======
           <MarketCategoryRail
             categories={categories}
             onJump={jumpTo}
@@ -652,7 +557,7 @@ export function Markets() {
 
           {loading && <MarketLoading info="Loading market data..." />}
         </div>
->>>>>>> origin/recent
+
       </div>
 
       {alert && <Alert message={alert.message} type={alert.type} />}
