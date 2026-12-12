@@ -7,10 +7,10 @@ import { useContext } from "react";
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  height: '44px',
+  height: '48px',
   padding: '0 14px',
   border: '1px solid var(--border-input)',
-  borderRadius: '10px',
+  borderRadius: '12px',
   fontSize: '16px',
   outline: 'none',
   background: 'var(--bg-surface)',
@@ -19,17 +19,17 @@ const inputStyle: React.CSSProperties = {
 }
 
 const fieldStyle: React.CSSProperties = {
-  marginBottom: '20px',
+  marginBottom: '18px',
 }
 
 const buttonStyle: React.CSSProperties = {
   width: '100%',
-  height: '44px',
+  height: '48px',
   background: 'var(--bg-nav-active)',
   color: 'var(--text-on-dark)',
   fontSize: '14px',
-  fontWeight: 500,
-  borderRadius: '10px',
+  fontWeight: 650,
+  borderRadius: '12px',
   border: 'none',
   cursor: 'pointer',
 }
@@ -38,16 +38,17 @@ const cardStyle: React.CSSProperties = {
   width: '100%',
   maxWidth: '440px',
   background: 'var(--bg-surface)',
-  borderRadius: '12px',
+  borderRadius: '18px',
   border: '1px solid var(--border-default)',
-  padding: '32px',
-  boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)',
+  padding: 'clamp(22px, 5vw, 32px)',
+  boxShadow: '0 18px 50px rgba(15, 35, 75, .08)',
 }
 
 const navStyle: React.CSSProperties = {
   padding: '6px',
   borderRadius: '6rem',
   background: 'var(--bg-surface)',
+  border: '1px solid var(--border-default)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -147,7 +148,7 @@ export default function OrganisationAuth() {
       setIsLoading(false)
       setPending({ orgName: orgNameRef.current!.value.trim(), email, password })
       setMode('verify')
-      showAlert('Organisation created. Check your email for the verification code.', 'success')
+      showAlert('A verification code has been sent to the administrator email registered for this business account.', 'success')
     } catch (err) {
       setIsLoading(false)
       showAlert((err as Error).message || 'Registration failed', 'invalid')
@@ -181,7 +182,7 @@ export default function OrganisationAuth() {
       setIsResending(true)
       await api.org.resendVerification(pending.email)
       setResendCooldown(60)
-      showAlert('Verification code resent. Check your inbox.', 'success')
+      showAlert('A new verification code has been sent to the administrator email address shown below.', 'success')
     } catch (err) {
       showAlert((err as Error).message || 'Failed to resend the code', 'invalid')
     } finally {
@@ -229,7 +230,7 @@ export default function OrganisationAuth() {
             {mode === 'login'
               ? 'Sign in with your organisation workspace'
               : mode === 'verify'
-                ? `Enter the 6-digit code sent to ${pending?.email ?? 'your email'}`
+                ? 'Confirm the administrator email to activate this business account.'
                 : 'Set up your business workspace'}
           </p>
         </div>
@@ -277,10 +278,14 @@ export default function OrganisationAuth() {
                 <span aria-hidden="true" style={{ fontSize: '19px' }}>✉</span>
               </div>
               <div>
-                <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: '13px', fontWeight: 650 }}>Check your inbox</p>
+                <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: '13px', fontWeight: 650 }}>Verification code sent to the administrator email</p>
                 <p style={{ margin: '4px 0 0', color: 'var(--text-muted)', fontSize: '12px', lineHeight: 1.5 }}>
-                  Enter the six-digit code sent to <strong style={{ color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>{pending?.email ?? 'your email'}</strong>. It expires in 15 minutes.
+                  We sent a verification code to the administrator email address registered with this business account:
                 </p>
+                <p style={{ margin: '7px 0 0', color: 'var(--text-primary)', fontSize: '13px', fontWeight: 700, overflowWrap: 'anywhere' }}>
+                  {pending?.email ?? 'Administrator email'}
+                </p>
+                <p style={{ margin: '5px 0 0', color: 'var(--text-muted)', fontSize: '11px' }}>The code expires in 15 minutes.</p>
               </div>
             </div>
             <div style={fieldStyle}>
