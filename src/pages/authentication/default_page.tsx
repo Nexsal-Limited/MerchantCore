@@ -7,7 +7,7 @@ import { Authcontext } from "@/context/auth_context";
 
 const tabStyle = (active: boolean): React.CSSProperties => ({
   display: 'flex', justifyContent: 'center', alignItems: 'center', border: 'none', borderRadius: '2rem',
-  padding: '8px 48px', color: active ? 'var(--bg-surface)' : 'var(--text-muted)',
+  padding: '9px 38px', color: active ? 'var(--bg-surface)' : 'var(--text-muted)',
   background: active ? 'var(--bg-nav-active)' : 'transparent', cursor: 'pointer', fontWeight: 500,
   transition: 'background .3s ease',
 })
@@ -43,7 +43,7 @@ export default function DefaultPage() {
                     </>
                 ) : (
                     <>
-                        <nav style={{ padding: '6px', borderRadius: '6rem', background: 'var(--bg-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginBottom: '24px' }}>
+                        <nav style={{ padding: '6px', borderRadius: '6rem', background: 'var(--bg-surface)', border: '1px solid var(--border-default)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginBottom: '22px' }}>
                             <button style={tabStyle(isPage === 'login')} onClick={() => handlePage('login')}>Login</button>
                             <button style={tabStyle(isPage === 'signin')} onClick={() => handlePage('signin')}>Sign up</button>
                         </nav>
