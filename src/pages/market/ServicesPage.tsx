@@ -1,9 +1,5 @@
 import { useStore } from "elk-components";
 import { useNavigate } from "react-router-dom";
-<<<<<<< HEAD
-import { useEffect } from "react";
-import { ArrowLeft, Sparkles, Ban } from "lucide-react";
-=======
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -13,7 +9,7 @@ import {
   LayoutGrid,
   List,
 } from "lucide-react";
->>>>>>> origin/recent
+
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { MarketServiceCard } from "./components/MarketServiceCard";
 import { fetchMarketServices, marketServicesStore } from "./servicesStore";
@@ -23,28 +19,14 @@ export function ServicesPage() {
   const bp = useBreakpoint();
   const navigate = useNavigate();
   const { items, loading, error } = useStore(marketServicesStore);
-<<<<<<< HEAD
-=======
   const [query, setQuery] = useState("");
   const [layout, setLayout] = useState<"grid" | "list">("grid");
->>>>>>> origin/recent
+
 
   useEffect(() => {
     if (!marketServicesStore.getState().loaded) fetchMarketServices();
   }, []);
 
-<<<<<<< HEAD
-  return (
-      <div
-        style={{
-          width: "100%",
-          minHeight: "100dvh",
-          display: "flex",
-          flexDirection: "column",
-          background: "var(--bg-primary)",
-        }}
-      >
-=======
   const filtered = items.filter((service) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;
@@ -69,24 +51,17 @@ export function ServicesPage() {
         WebkitOverflowScrolling: "touch",
       }}
     >
->>>>>>> origin/recent
+
       <div
         style={{
           position: "sticky",
           top: 0,
-<<<<<<< HEAD
-          paddingTop: "var(--safe-top)",
-          zIndex: 20,
-          display: "flex",
-          alignItems: "center",
-          gap: ".75rem",
-=======
           zIndex: 20,
           display: "flex",
           flexDirection: "column",
           gap: ".7rem",
           paddingTop: "var(--safe-top)",
->>>>>>> origin/recent
+
           paddingBottom: ".85rem",
           paddingLeft: "1rem",
           paddingRight: "1rem",
@@ -94,37 +69,6 @@ export function ServicesPage() {
           background: "var(--bg-nav)",
         }}
       >
-<<<<<<< HEAD
-        <button
-          className="click"
-          onClick={() => navigate(-1)}
-          aria-label="Back"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: ".4rem",
-            borderRadius: "50%",
-            cursor: "pointer",
-            background: "var(--bg-secondary)",
-            border: "1px solid var(--border-default)",
-          }}
-        >
-          <ArrowLeft size={18} />
-        </button>
-        <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-          <Sparkles size={18} color="var(--text-info)" />
-          <h1
-            style={{
-              margin: 0,
-              fontSize: "1.05rem",
-              fontWeight: 800,
-              color: "var(--text-primary)",
-            }}
-          >
-            Services
-          </h1>
-=======
         <div
           style={{
             display: "flex",
@@ -254,7 +198,7 @@ export function ServicesPage() {
           >
             {layout === "grid" ? <List size={18} /> : <LayoutGrid size={18} />}
           </button>
->>>>>>> origin/recent
+
         </div>
       </div>
 
@@ -264,14 +208,11 @@ export function ServicesPage() {
           width: "100%",
           maxWidth: "1100px",
           margin: "0 auto",
-<<<<<<< HEAD
-          padding: bp.lg ? "1.5rem 1rem" : "1rem",
-=======
           padding: bp.lg
             ? "1.5rem 1rem 2.5rem"
             : "1rem 1rem calc(6.5rem + var(--safe-bottom))",
           boxSizing: "border-box",
->>>>>>> origin/recent
+
         }}
       >
         {loading && items.length === 0 ? (
@@ -304,25 +245,6 @@ export function ServicesPage() {
               {error ? "Could not load services." : "No services listed yet."}
             </span>
           </div>
-<<<<<<< HEAD
-        ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: bp.lg
-                ? "repeat(auto-fill, minmax(270px, 1fr))"
-                : "repeat(auto-fill, minmax(min(100%, 230px), 1fr))",
-              gap: "1rem",
-            }}
-          >
-            {items.map((service) => (
-              <div key={service.id} style={{ justifyContent: "center", display: "flex" }}>
-                <MarketServiceCard
-                  service={service}
-                  onClick={() => navigate(`${marketBasePath()}/services/${service.id}`)}
-                />
-              </div>
-=======
         ) : filtered.length === 0 ? (
           <div
             style={{
@@ -368,7 +290,7 @@ export function ServicesPage() {
                   navigate(`${marketBasePath()}/services/${service.id}`)
                 }
               />
->>>>>>> origin/recent
+
             ))}
           </div>
         )}
