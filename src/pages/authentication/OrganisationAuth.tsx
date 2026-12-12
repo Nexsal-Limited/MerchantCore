@@ -69,7 +69,9 @@ export default function OrganisationAuth() {
   const [pending, setPending] = useState<PendingRegistration | null>(null)
   const [alertInfo, setAlert] = useState({ message: '', type: '' })
   const [isAlert, setIsAlert] = useState('none')
-  const [isLoading, setIsLoading] = useState(false)\n  const [isResending, setIsResending] = useState(false)\n  const [resendCooldown, setResendCooldown] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
+  const [isResending, setIsResending] = useState(false)
+  const [resendCooldown, setResendCooldown] = useState(0)
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const redirectTo = searchParams.get('redirect')
@@ -84,7 +86,13 @@ export default function OrganisationAuth() {
   const confirmRef = useRef<HTMLInputElement>(null)
   const otpRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {\n    if (resendCooldown <= 0) return\n    const timer = window.setTimeout(() => setResendCooldown((value) => Math.max(0, value - 1)), 1000)\n    return () => window.clearTimeout(timer)\n  }, [resendCooldown])\n\n  const showAlert = (message: string, type: string) => {
+  useEffect(() => {
+    if (resendCooldown <= 0) return
+    const timer = window.setTimeout(() => setResendCooldown((value) => Math.max(0, value - 1)), 1000)
+    return () => window.clearTimeout(timer)
+  }, [resendCooldown])
+
+  const showAlert = (message: string, type: string) => {
     setIsAlert('flex')
     setAlert({ message, type })
   }
@@ -168,12 +176,16 @@ export default function OrganisationAuth() {
   }
 
   const handleResend = async () => {
-    if (!pending) return
+    if (!pending || resendCooldown > 0 || isResending) return
     try {
+      setIsResending(true)
       await api.org.resendVerification(pending.email)
+      setResendCooldown(60)
       showAlert('Verification code resent. Check your inbox.', 'success')
     } catch (err) {
       showAlert((err as Error).message || 'Failed to resend the code', 'invalid')
+    } finally {
+      setIsResending(false)
     }
   }
 
