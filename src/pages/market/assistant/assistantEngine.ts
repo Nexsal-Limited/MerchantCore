@@ -763,7 +763,7 @@ export async function runAssistantCommand(input: string, ctx: Ctx) {
           : `${retryAfter} second(s)`;
         updateMessage(msgId, {
           text: reason === "hourly"
-            ? `${message} You can continue chatting after ${waitLabel}.`
+            ? message
             : `${message} Please try again in ${waitLabel}.`,
           steps: tracker.list(),
         });
