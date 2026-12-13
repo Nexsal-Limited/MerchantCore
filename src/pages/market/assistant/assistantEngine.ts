@@ -752,8 +752,24 @@ export async function runAssistantCommand(input: string, ctx: Ctx) {
       updateMessage(msgId, { text: finalText, steps: tracker.list(), products: execution.products, services: execution.services, actions: execution.actions, suggestions: result.plan.suggestions });
       return;
     } catch (err) {
-      tracker.error(planStep, err instanceof Error ? err.message : "AI request failed");
-      // Fallback to local assistant when server AI is unavailable.
+      const errorMessage = err instanceof Error ? err.message : "AI request failed";
+      tracker.error(planStep, errorMessage);
+      if (errorMessage.startsWith("ASSISTANT_RATE_LIMIT:")) {
+        const [, reason, retryValue, ...messageParts] = errorMessage.split(":");
+        const retryAfter = Math.max(1, Number(retryValue) || 1);
+        const message = messageParts.join(":").trim() || "The assistant is temporarily busy. Please try again shortly.";
+        const waitLabel = retryAfter >= 60
+          ? `${Math.ceil(retryAfter / 60)} minute(s)`
+          : `${retryAfter} second(s)`;
+        updateMessage(msgId, {
+          text: reason === "hourly"
+            ? `${message} You can continue chatting after ${waitLabel}.`
+            : `${message} Please try again in ${waitLabel}.`,
+          steps: tracker.list(),
+        });
+        return;
+      }
+      // Fallback to local assistant only for provider/network failures, never for quota rejections.
       await runLocalAssistant(text, ctx, appContext, msgId, tracker);
       return;
     }
